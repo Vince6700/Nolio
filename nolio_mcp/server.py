@@ -91,5 +91,31 @@ def get_planned_workouts(
     })
 
 
+@mcp.tool()
+def reply_to_workout(
+    content: str,
+    workout_id: int = None,
+    id_partner: str = None,
+    athlete_id: int = None,
+) -> dict:
+    """
+    Reply to an athlete's comment on a workout (training message).
+
+    Args:
+        content: Message text (max 10,000 characters).
+        workout_id: Nolio training ID. Either this or id_partner is required.
+        id_partner: Your own training ID (partner key). Either this or workout_id is required.
+        athlete_id: Nolio athlete ID. Omit to post as a message on the coach's own workout.
+    """
+    if workout_id is None and id_partner is None:
+        raise ValueError("Either workout_id or id_partner is required.")
+    return client.post("/create/training/message/", {
+        "content": content,
+        "id_training": workout_id,
+        "id_partner": id_partner,
+        "athlete_id": athlete_id,
+    })
+
+
 if __name__ == "__main__":
     mcp.run()

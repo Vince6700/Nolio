@@ -84,6 +84,24 @@ NOLIO_TOKEN_PATH=~/.nolio/tokens.json
 
 ---
 
+## Phase 3 — Reply to an athlete comment
+
+### Tool
+
+| MCP tool       | Nolio endpoint                      | Parameters                          |
+|----------------|--------------------------------------|--------------------------------------|
+| `reply_to_workout` | `/api/create/training/message/`  | `content`, `workout_id` or `id_partner`, `athlete_id` (opt) |
+
+### Conventions
+
+- `content`: message text, max 10,000 characters
+- `workout_id` (→ `id_training`) or `id_partner`: one of the two is required to identify the training
+- `athlete_id` omitted = reply as the coach on their own workout thread
+- Schema confirmed against [Training-Message-Create](https://github.com/NolioApp/NolioAPI-Documentation/wiki/Training-Message-Create)
+- No "list messages" endpoint exists yet in `client.py`; the comment text comes from `get_workout_detail` (or a future webhook on `Training` updates) — Claude reads it from context, this tool only sends the reply
+
+---
+
 ## Decisions
 
 - No PKCE (server-side local flow, `client_secret` never exposed)
