@@ -102,6 +102,25 @@ NOLIO_TOKEN_PATH=~/.nolio/tokens.json
 
 ---
 
+## Phase 4 — Records
+
+### Tool
+
+| MCP tool      | Nolio endpoint        | Parameters                                                                 |
+|---------------|------------------------|-----------------------------------------------------------------------------|
+| `get_records` | `/api/get/records/`    | `cat`, `record_type`, `from_date` (opt), `to_date` (opt), `sports` (opt), `items` (opt), `athlete_id` (opt) |
+
+### Conventions
+
+- `cat` ∈ `{ppr, phrr, par, ptr, pvar, pcadr}`
+- `record_type` ∈ `{time, distance}`
+- `sports` / `items`: comma-separated strings (e.g. `"9,23"`, `"300,1200"`)
+- `athlete_id` omitted = coach's own records
+- **Rate limit**: 20 req/min on this endpoint specifically (stricter than the rest of the API, see CLAUDE.md) — no client-side throttling implemented yet, errors surface as a 429 via `_raise_for_status`
+- Schema confirmed against [Get-Records](https://github.com/NolioApp/NolioAPI-Documentation/wiki/Get-Records)
+
+---
+
 ## Decisions
 
 - No PKCE (server-side local flow, `client_secret` never exposed)

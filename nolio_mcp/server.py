@@ -117,5 +117,40 @@ def reply_to_workout(
     })
 
 
+@mcp.tool()
+def get_records(
+    cat: str,
+    record_type: str,
+    from_date: str = None,
+    to_date: str = None,
+    sports: str = None,
+    items: str = None,
+    athlete_id: int = None,
+) -> list:
+    """
+    Get personal records (best efforts).
+
+    Note: this endpoint has a stricter rate limit (20 req/min) than the rest of the API.
+
+    Args:
+        cat: Record category — one of ppr, phrr, par, ptr, pvar, pcadr.
+        record_type: "time" (best value over duration) or "distance" (best value over distance).
+        from_date: Start date (YYYY-MM-DD).
+        to_date: End date (YYYY-MM-DD).
+        sports: Comma-separated sport IDs (e.g. "9,23").
+        items: Comma-separated durations/distances (e.g. "300,1200").
+        athlete_id: Nolio athlete ID. Omit to get the coach's own records.
+    """
+    return client.get("/get/records/", {
+        "cat": cat,
+        "record_type": record_type,
+        "from": from_date,
+        "to": to_date,
+        "sports": sports,
+        "items": items,
+        "athlete_id": athlete_id,
+    })
+
+
 if __name__ == "__main__":
     mcp.run()
